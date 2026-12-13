@@ -21,6 +21,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import signal
 import tempfile
 import time
 from typing import Callable
@@ -29,7 +30,7 @@ import urllib.parse
 import urllib.request
 
 
-VERSION = "1.1.0"
+VERSION = "1.1.2"
 OK = 0
 WARNING = 1
 UNKNOWN = 3
@@ -256,6 +257,10 @@ def fetch_page(
     return page
 
 
+def deadline_expired(*_):
+    raise CheckError("API request deadline exceeded")
+
+
 def poll(
     domains: list[str],
     state: dict[str, object],
@@ -287,12 +292,14 @@ def poll(
             break
         queries += 1
         try:
-            page = fetch(
-                domain,
-                cursor if isinstance(cursor, str) else None,
-                token,
-                min(timeout, remaining),
-            )
+            budget = min(timeout, remaining)
+            previous = signal.signal(signal.SIGALRM, deadline_expired)
+            try:
+                signal.setitimer(signal.ITIMER_REAL, budget)
+                page = fetch(domain, cursor if isinstance(cursor, str) else None, token, budget)
+            finally:
+                signal.setitimer(signal.ITIMER_REAL, 0)
+                signal.signal(signal.SIGALRM, previous)
         except CheckError as exc:
             errors.append(f"{domain}: {exc}")
             failed.add(domain)
