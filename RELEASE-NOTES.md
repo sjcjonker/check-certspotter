@@ -1,3 +1,7 @@
+# 1.1.2
+
+- Enforce a wall-clock deadline per API request within the existing poll budget. Keep completed pages when a later request times out.
+
 # 1.1.0
 
 - Decouple local monitoring frequency from API polling with `--poll-interval`
