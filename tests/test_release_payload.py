@@ -18,9 +18,9 @@ class ReleaseMetadataTests(unittest.TestCase):
             payload = release.release_payload('sjcjonker/check-certspotter', 'abc123')
         finally:
             os.chdir(previous)
-        self.assertEqual(payload['tag_name'], 'v1.1.0')
+        self.assertEqual(payload['tag_name'], 'v1.1.2')
         self.assertEqual(payload['target_commitish'], 'abc123')
-        self.assertTrue(payload['body'].startswith('# 1.1.0'))
+        self.assertTrue(payload['body'].startswith('# 1.1.2'))
         self.assertFalse(payload['draft'])
         self.assertFalse(payload['prerelease'])
 
