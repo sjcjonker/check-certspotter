@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.1.2
+
+- Enforce a wall-clock deadline per API request within the existing poll budget. Keep completed pages when a later request times out.
+
 ## 1.1.0 - 2026-10-14
 
 See [1.1.0 release notes](RELEASE-NOTES.md) for changes, upgrade requirements
