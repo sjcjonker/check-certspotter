@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.1.3
+
+- Administrative maintenance: align the release helper usage and documentation. No monitoring behavior changes.
+
 ## 1.1.2
 
 - Enforce a wall-clock deadline per API request within the existing poll budget. Keep completed pages when a later request times out.

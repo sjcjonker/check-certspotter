@@ -212,6 +212,6 @@ Copyright (C) 2026 Stijn Jonker.
 This project is free software licensed under the GNU General Public License,
 version 3 or (at your option) any later version. See [`LICENSE`](LICENSE).
 
-## Monitoring behaviour
+## Runtime bounds
 
-Enforce a wall-clock deadline per API request within the existing poll budget. Keep completed pages when a later request times out.
+Each API request has a wall-clock deadline within the existing 55-second poll budget. Completed pages remain available to the normal state commit path.
