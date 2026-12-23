@@ -30,7 +30,7 @@ import urllib.parse
 import urllib.request
 
 
-VERSION = "1.1.2"
+VERSION = "1.1.3"
 OK = 0
 WARNING = 1
 UNKNOWN = 3
